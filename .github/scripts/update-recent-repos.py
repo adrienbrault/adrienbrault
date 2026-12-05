@@ -291,7 +291,7 @@ def main():
     if start == -1 or end == -1:
         sys.exit("markers not found in README")
 
-    header = ["| | Repository | |", "| :-- | :-- | --: |"]
+    header = ["| | Repository | |", "| :-: | :-- | --: |"]
     lines = [start_marker, "", *header, *primary]
     if more:
         lines += [

@@ -3,7 +3,7 @@
 <!-- RECENT:START -->
 
 | | Repository | |
-| :-- | :-- | --: |
+| :-: | :-- | --: |
 | <img src="https://raw.githubusercontent.com/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx/HEAD/docs/img/recipe-card-97d2226c.png" width="160" alt="deepseek-v4.1-flash-4x-cmp170hx"> | **[deepseek-v4.1-flash-4x-cmp170hx](https://github.com/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx)**<br>DeepSeek-V4.1-Flash on 4× CMP 170HX (3×80 + 1×64 GiB): hybrid MXFP4+A4NX, unpadded TP4 vLLM, NVMe Engram, 512K context, DSpark | <sub>2026&#8209;12&#8209;05</sub> |
 | <img src="https://raw.githubusercontent.com/adrienbrault/geekmagic-hacs/main/samples/hero.png" height="90" alt="geekmagic-hacs"> | **[geekmagic-hacs](https://github.com/adrienbrault/geekmagic-hacs)**<br>Home Assistant integration for GeekMagic displays (SmallTV Pro/Ultra). Server-side rendering, no device flashing required. | <sub>523 ★<br>2026&#8209;12&#8209;04</sub> |
 | <img src="https://raw.githubusercontent.com/adrienbrault/blitz-py/HEAD/docs/samples/sample_tailwind.png" height="90" alt="blitz-py"> | **[blitz-py](https://github.com/adrienbrault/blitz-py)**<br>Render HTML/CSS to images from Python — no browser required. Powered by Blitz (Stylo + Taffy + Parley + Vello). | <sub>4 ★<br>2026&#8209;12&#8209;04</sub> |
@@ -19,7 +19,7 @@
 <summary>10 more repositories</summary>
 
 | | Repository | |
-| :-- | :-- | --: |
+| :-: | :-- | --: |
 | <img src="https://raw.githubusercontent.com/adrienbrault/claude-fix-bash-diffs/HEAD/docs/without-mod.png" height="90" alt="claude-fix-bash-diffs"> | **[claude-fix-bash-diffs](https://github.com/adrienbrault/claude-fix-bash-diffs)**<br>Claude Code mod that cuts the file diffs under Bash calls from 40 lines to 8 per file | <sub>2026&#8209;10&#8209;19</sub> |
 | <img src="https://raw.githubusercontent.com/adrienbrault/glm5.3-flash-2x-rtx5090/HEAD/docs/img/decode-concurrency.svg" width="160" alt="glm5.3-flash-2x-rtx5090"> | **[glm5.3-flash-2x-rtx5090](https://github.com/adrienbrault/glm5.3-flash-2x-rtx5090)**<br>GLM-5.3-Flash (321B MoE, 2.05bpw EXL3) on 2× RTX 5090 + 64 GB DDR5, ExLlamaV3 + TabbyAPI. CPU-offloaded experts with runtime hot-expert swaps, exact output: 60… | <sub>1 ★<br>2026&#8209;10&#8209;10</sub> |
 |  | **[salvo](https://github.com/adrienbrault/salvo)**<br>A shoot'em-up roguelike à la Balatro, in the browser. Timed score-attack levels, and a shop of relics and equipment that reshape how you play. Fully procedural… | <sub>2026&#8209;09&#8209;24</sub> |
