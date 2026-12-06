@@ -93,7 +93,7 @@ def is_badge(src):
     return False
 
 
-def resolve(src, owner, repo, base_dir=""):
+def resolve(src, owner, repo, ref, base_dir=""):
     src = html.unescape(src.strip())
     if src.startswith("//"):
         src = "https:" + src
@@ -109,10 +109,10 @@ def resolve(src, owner, repo, base_dir=""):
         # A path that climbs above the repository root is not fetchable.
         path = re.sub(r"^(?:\.\./)+", "", path)
     quoted = urllib.parse.quote(path, safe="/%:@!$&()*+,;=-._~")
-    return f"{RAW}/{owner}/{repo}/HEAD/{quoted}"
+    return f"{RAW}/{owner}/{repo}/{ref}/{quoted}"
 
 
-def image_candidates(text, owner, repo, base_dir=""):
+def image_candidates(text, owner, repo, ref, base_dir=""):
     text = CODE_FENCE.sub("", text)
     text = HTML_COMMENT.sub("", text)
     text = INLINE_CODE.sub("", text)
@@ -120,7 +120,7 @@ def image_candidates(text, owner, repo, base_dir=""):
         src = match.group(1) or match.group(2)
         if not src or is_badge(src):
             continue
-        yield resolve(src, owner, repo, base_dir)
+        yield resolve(src, owner, repo, ref, base_dir)
 
 
 def parse_size(data):
@@ -206,9 +206,29 @@ def size_attribute(width, height):
     return f'height="{THUMB_HEIGHT}"'
 
 
-def thumbnail(owner, repo):
+def head_commit(owner, repo):
+    """Returns the default branch's tip SHA, or None for an empty repository."""
     status, body = curl(
-        f"{API}/repos/{owner}/{repo}/readme", api_headers("application/vnd.github+json")
+        f"{API}/repos/{owner}/{repo}/commits/HEAD",
+        api_headers("application/vnd.github.sha"),
+    )
+    if status == 409:
+        return None
+    if status != 200:
+        raise RuntimeError(f"HEAD request for {owner}/{repo} returned HTTP {status}")
+    return body.decode("ascii").strip()
+
+
+def thumbnail(owner, repo):
+    # Relative images are pinned to the commit the README was read at: a HEAD
+    # URL breaks as soon as the repository renames or deletes the file, while
+    # this table is only regenerated daily.
+    sha = head_commit(owner, repo)
+    if not sha:
+        return None
+    status, body = curl(
+        f"{API}/repos/{owner}/{repo}/readme?ref={sha}",
+        api_headers("application/vnd.github+json"),
     )
     if status == 404:
         return None
@@ -217,7 +237,7 @@ def thumbnail(owner, repo):
     readme = json.loads(body)
     text = base64.b64decode(readme["content"]).decode("utf-8", "replace")
     base_dir = posixpath.dirname(readme.get("path") or "")
-    for index, src in enumerate(image_candidates(text, owner, repo, base_dir)):
+    for index, src in enumerate(image_candidates(text, owner, repo, sha, base_dir)):
         if index >= MAX_CANDIDATES:
             break
         size = probe(src)
